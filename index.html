@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}.bars i{transition:none}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
 <body>
 <div class="app">
@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
         <div class="card"><div class="ic">🧊</div><b>결빙 구간 확인</b><small>도착하면 구장·출입구부터</small></div>
         <div class="card"><div class="ic">🏠</div><b>실내 공간·AED 위치</b><small>추위를 피할 곳을 미리 봐 두기</small></div>
         <div class="card wide"><div class="ic">❄️</div><b>눈이 쌓였다면</b><small>구장·출입 동선을 확인하고, 진행이 어려우면 강수 매치 가이드에 따라 진행해 주세요</small>
-          <a class="link" href="https://plabmanager-badweather-guide.vercel.app/" target="_blank" rel="noopener">강수 매치 가이드</a>
+          <a class="link" href="https://plabmanager-badweather-guide.vercel.app/" data-track="/click/rain-guide" target="_blank" rel="noopener">강수 매치 가이드</a>
         </div>
       </div>
     </section>
@@ -109,7 +109,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
         <div class="kv"><dt>현장에서 회복</dt><dd>매치 종료 후 당일 상담 채널 전달,<br>매치 리포트 작성</dd></div>
         <div class="kv"><dt>함께 남길 내용</dt><dd>발생 시각, 증상, 진행 조치,<br>매치 중단 여부</dd></div>
       </dl>
-      <a class="guide" href="https://plab-emergency-guide.vercel.app/" target="_blank" rel="noopener">🚑 긴급 상황 가이드</a>
+      <a class="guide" href="https://plab-emergency-guide.vercel.app/" data-track="/click/emergency-guide" target="_blank" rel="noopener">🚑 긴급 상황 가이드</a>
     </section>
   </main>
 
@@ -131,6 +131,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
   const last = pages.length - 1;
   let cur = -1;
 
+  // 집계: 단계는 방문마다 한 번씩, 가이드 링크는 누를 때마다 Vercel 조회수로 남김
+  const STEP_PATHS = ['/step1-before', '/step2-during', '/step3-emergency', '/step4-after'];
+  const seen = new Set();
+  function track(path) { try { window.va('pageview', { route: path, path: path }); } catch (_) {} }
+  function trackStep(n) { if (!seen.has(n)) { seen.add(n); track(STEP_PATHS[n]); } }
+  document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () => track(a.dataset.track)));
+
   bars.innerHTML = pages.map(() => '<i></i>').join('');
   const barEls = [...bars.children];
 
@@ -150,6 +157,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     document.getElementById('thanks').classList.toggle('on', n === last);
     scrollTo(0, 0);
     cur = n;
+    trackStep(n);
   }
 
   function go(n) {
