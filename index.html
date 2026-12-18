@@ -10,7 +10,7 @@
 :root{color-scheme:light;--ink:#191F28;--body:#4E5968;--sub:#6B7684;--muted:#8B95A1;--soft:#F7F8FA;--gray:#F2F4F6;--line:#ECEEF2;--red:#F04438;--redBg:#FFF3F2;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{font-family:"Pretendard Variable","Pretendard",-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
-.app{max-width:480px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+.app{max-width:480px;margin:0 auto;padding-top:env(safe-area-inset-top);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .top{position:sticky;top:0;z-index:2;background:#fff;padding:14px 20px 12px;display:flex;align-items:center;gap:10px}
 .bars{display:flex;gap:5px}
 .bars i{width:8px;height:4px;border-radius:999px;background:#DDE0E8;transition:width .25s,background .25s}
@@ -18,7 +18,7 @@ body{font-family:"Pretendard Variable","Pretendard",-apple-system,system-ui,"App
 .bars i.cur{width:20px}
 .meta{font-size:13px;font-weight:700;color:var(--muted)}
 .meta b{color:var(--ink)}
-.pages{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.pages{flex:1;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .page{display:none;padding:15px 20px 0}
 .page.on{display:block;animation:in .22s ease}
 @keyframes in{from{opacity:0;transform:translateX(16px)}}
