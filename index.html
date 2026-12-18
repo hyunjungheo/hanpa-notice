@@ -7,61 +7,42 @@
 <title>겨울 매치 안전 수칙</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:light;--ink:#1A1A1A;--sub:#5E6470;--muted:#9CA3AF;--soft:#F7F8FA;--gray:#F2F3F5;--grayInk:#3A3F47;--line:#EFF0F2;--border:#E5E7EB;--red:#FF4029;--redBg:#FFEAE8;--redPr:#E03520}
+:root{color-scheme:light;--ink:#1A1A1A;--sub:#5E6470;--soft:#F7F8FA;--gray:#F2F3F5;--grayInk:#3A3F47;--line:#EFF0F2;--red:#FF4029;--redBg:#FFEAE8}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%}
-body{font-family:"Pretendard Variable","Pretendard",-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;background:#F0F2F5;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow:hidden;-webkit-tap-highlight-color:transparent;letter-spacing:-.02em}
-.app{max-width:480px;height:100%;height:100svh;margin:0 auto;background:#fff;display:flex;flex-direction:column;position:relative}
-.top{flex:none;padding:16px 20px 10px}
-.bars{display:flex;gap:6px;align-items:center}
-.bars i{width:8px;height:4px;border-radius:9999px;background:#DDE0E8;transition:width .2s ease,background .2s}
+body{font-family:"Pretendard Variable","Pretendard",-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;-webkit-tap-highlight-color:transparent;letter-spacing:-.02em}
+.app{max-width:480px;margin:0 auto;background:#fff}
+.top{padding:14px 20px 0}
+.bars{display:flex;gap:6px}
+.bars i{width:8px;height:4px;border-radius:9999px;background:#DDE0E8;transition:width .2s,background .2s}
 .bars i.on{background:var(--ink)}
 .bars i.cur{width:20px}
-.meta{margin-top:10px;font-size:13px;font-weight:700;color:var(--sub)}
-.pages{flex:1;position:relative;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
-.page{position:absolute;inset:0;overflow-y:auto;padding:8px 20px 24px;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .22s,transform .22s}
-.page.on{opacity:1;transform:none;pointer-events:auto}
-.page.prev{transform:translateX(-24px)}
-.label{font-size:13px;font-weight:600;color:var(--sub)}
-h1{font-size:26px;font-weight:800;line-height:1.25;margin-top:8px;letter-spacing:-.03em}
-.intro{font-size:15px;color:var(--sub);margin-top:14px;line-height:1.6}
-.intro+.intro{margin-top:8px}
-.steps{margin-top:24px;border-radius:12px;background:var(--soft);padding:4px 16px}
-.steps li{list-style:none;display:flex;gap:12px;align-items:center;padding:13px 0;font-size:15px;font-weight:600}
-.steps li+li{border-top:1px solid var(--line)}
-.steps em{font-style:normal;width:22px;height:22px;border-radius:9999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.chip{display:inline-block;font-size:12px;font-weight:600;padding:6px 10px;border-radius:9999px;background:var(--gray);color:var(--grayInk)}
-.chip.r{background:var(--redBg);color:var(--red)}
-h2{font-size:24px;font-weight:800;line-height:1.3;margin:12px 0 10px;letter-spacing:-.03em}
-.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.row:last-of-type{border-bottom:0}
+.meta{margin-top:8px;font-size:13px;font-weight:700;color:var(--sub)}
+.pages{cursor:pointer;user-select:none;-webkit-user-select:none}
+.page{display:none;padding:4px 20px 8px}
+.page.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+h2{font-size:24px;font-weight:800;line-height:1.3;margin-bottom:4px;letter-spacing:-.03em}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
 .ic{width:40px;height:40px;font-size:19px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
 .row b{font-size:16px;font-weight:700;display:block;line-height:1.4}
-.row small{font-size:14px;color:var(--sub);line-height:1.5;display:block;margin-top:3px}
+.row small{font-size:14px;color:var(--sub);line-height:1.45;display:block;margin-top:1px}
 .red .ic{background:var(--redBg)}.red b{color:var(--red)}
-.box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
-.box b{font-size:15px;font-weight:700;display:block;margin-bottom:6px}
-.box p{font-size:14px;color:var(--sub);line-height:1.55}
-.box p+p{margin-top:4px}
-.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
-.kv:last-of-type{border-bottom:0}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.kv:last-child{border-bottom:0}
 .kv dt{font-weight:700}.kv dd{color:var(--sub)}
-.guide{display:flex;align-items:center;gap:10px;margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--redBg);color:var(--ink);text-decoration:none}
-.guide b{font-size:15px;font-weight:700;display:block;color:var(--red)}.guide span{font-size:13px;color:var(--sub)}
-.guide .ic{background:#fff}
-.arr{margin-left:auto;color:var(--red);font-size:20px}
-.end{margin-top:22px;font-size:14px;color:var(--sub);line-height:1.65}
-.end b{color:var(--ink)}
-.bottom{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;background:#fff}
-.bottom button{font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;border:0;border-radius:12px;height:52px;padding:0 16px;cursor:pointer;transition:background .12s}
+.guide{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--redBg);color:var(--red);text-decoration:none;font-size:15px;font-weight:700}
+.guide span{margin-left:auto;font-size:20px}
+.end{margin-top:16px;font-size:15px;font-weight:700;line-height:1.5}
+.bottom{padding:8px 20px calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.bottom button{font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;border:0;border-radius:12px;height:52px;padding:0 16px;cursor:pointer}
 #back{flex:0 0 32%;background:var(--gray);color:var(--grayInk)}
 #back:active{background:#E5E7EA}
 #next{flex:1;background:var(--ink);color:#fff}
 #next:active{background:#000}
 #back[hidden]{display:none}
-.hint{text-align:center;font-size:12px;color:var(--muted);padding:0 0 4px}
 button:focus-visible,.guide:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.page,.bars i{transition:none}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}.bars i{transition:none}}
 </style>
 </head>
 <body>
@@ -72,69 +53,44 @@ button:focus-visible,.guide:focus-visible{outline:2px solid var(--ink);outline-o
   </div>
 
   <div class="pages" id="pages">
-    <article class="page" data-name="안내">
-      <p class="label">플랩풋볼 매니저 공지</p>
-      <h1>한파·대설 시<br>안전·응급 대응 안내</h1>
-      <p class="intro">본격적인 추위와 함께 눈 소식이 이어지고 있어요. 추운 날과 눈 오는 날 야외 매치는 저체온증, 동상, 눈·결빙으로 인한 미끄럼 부상 위험이 커져요.</p>
-      <p class="intro">사고가 나면 처음 몇 분의 대응이 결과를 크게 바꿔요. 매니저 본인과 플래버의 안전을 함께 살필 수 있도록 아래 내용을 꼭 확인해 주세요.</p>
-      <ol class="steps">
-        <li><em>1</em>매치 전 확인</li>
-        <li><em>2</em>매치 중 운영</li>
-        <li><em>3</em>응급 상황 대응</li>
-        <li><em>4</em>상황이 끝나면 공유</li>
-      </ol>
-    </article>
-
     <article class="page" data-name="매치 전">
-      <span class="chip">매치 전</span>
       <h2>출발 전·도착 후<br>이것부터 확인해 주세요</h2>
-      <div class="row"><div class="ic">📱</div><div><b>특보·눈 예보 확인</b><small>출발 전 날씨누리나 날씨 앱에서 구장 동네의 한파·대설 특보 여부와 눈 예보를 확인해 주세요</small></div></div>
-      <div class="row"><div class="ic">🧤</div><div><b>방한용품 챙기기</b><small>장갑, 넥워머, 핫팩, 여벌 옷을 챙겨 주세요</small></div></div>
-      <div class="row"><div class="ic">🚗</div><div><b>여유 있게 출발</b><small>눈길·빙판길이 예상되면 평소보다 여유 있게 출발하고, 이동할 때 미끄럼에 유의해 주세요</small></div></div>
-      <div class="row"><div class="ic">🧊</div><div><b>결빙 구간 확인</b><small>도착하면 그라운드·출입구에 결빙 구간이 있는지 먼저 봐 주세요</small></div></div>
-      <div class="row"><div class="ic">🏠</div><div><b>실내 공간·AED 위치</b><small>추위를 피할 수 있는 실내 공간과 AED 위치를 미리 확인해 주세요</small></div></div>
-      <div class="row"><div class="ic">❄️</div><div><b>눈이 쌓였다면</b><small>그라운드와 출입 동선 상태를 먼저 확인하고, 진행이 어렵다면 강수(눈·비) 매치 진행 가이드대로 처리해 주세요</small></div></div>
+      <div class="row"><div class="ic">📱</div><div><b>한파·대설 특보, 눈 예보 확인</b><small>날씨누리·날씨 앱에서 구장 동네 기준</small></div></div>
+      <div class="row"><div class="ic">🧤</div><div><b>방한용품 챙기기</b><small>장갑, 넥워머, 핫팩, 여벌 옷</small></div></div>
+      <div class="row"><div class="ic">🚗</div><div><b>여유 있게 출발</b><small>눈길·빙판길이면 평소보다 일찍, 이동 중 미끄럼 주의</small></div></div>
+      <div class="row"><div class="ic">🧊</div><div><b>결빙 구간 확인</b><small>도착하면 그라운드·출입구부터</small></div></div>
+      <div class="row"><div class="ic">🏠</div><div><b>실내 공간·AED 위치 확인</b><small>추위를 피할 곳을 미리 봐 두기</small></div></div>
+      <div class="row"><div class="ic">❄️</div><div><b>눈이 쌓였다면</b><small>그라운드·출입 동선 확인, 진행이 어려우면 강수(눈·비) 매치 진행 가이드대로</small></div></div>
     </article>
 
     <article class="page" data-name="매치 중">
-      <span class="chip">매치 중</span>
       <h2>이렇게 운영해 주세요</h2>
       <div class="row"><div class="ic">🏃</div><div><b>시작 전 10분 이상 워밍업</b><small>몸이 덜 풀리면 부상이 늘어요</small></div></div>
-      <div class="row"><div class="ic">🧥</div><div><b>바람 막힌 곳에서 짧게 휴식</b><small>겉옷을 입고 쉬도록 안내해 주세요</small></div></div>
+      <div class="row"><div class="ic">🧥</div><div><b>바람 막힌 곳에서 짧게 휴식</b><small>겉옷을 입고 쉬도록 안내</small></div></div>
       <div class="row"><div class="ic">👕</div><div><b>젖은 옷은 갈아입기</b><small>땀·눈·비에 젖으면 체온이 빨리 떨어져요</small></div></div>
-      <div class="row red"><div class="ic">🚫</div><div><b>결빙 구간은 쓰지 않기</b><small>그라운드 전체가 얼었다면 매치를 종료해 주세요</small></div></div>
-      <div class="row"><div class="ic">🏡</div><div><b>끝나면 귀가길 안내</b><small>눈길·빙판길 귀가에 유의하도록 플래버에게 안내해 주세요</small></div></div>
-      <div class="box">
-        <b>🧑‍✈️ 매니저 몸에 이상이 느껴진다면</b>
-        <p>심한 떨림, 손발 감각 저하, 어지러움이 있다면 플래버에게 먼저 공유하고 실내에서 회복한 뒤 복귀해 주세요.</p>
-        <p>운영이 어려울 정도라면 매니저 앱 상담 채널로 바로 알려 주세요.</p>
-      </div>
+      <div class="row red"><div class="ic">🚫</div><div><b>결빙 구간은 쓰지 않기</b><small>그라운드 전체가 얼었다면 매치 종료</small></div></div>
+      <div class="row"><div class="ic">🏡</div><div><b>끝나면 귀가길 안내</b><small>눈길·빙판길에 유의하도록</small></div></div>
+      <div class="row"><div class="ic">🧑‍✈️</div><div><b>매니저 몸에 이상이 느껴진다면</b><small>떨림·손발 감각 저하·어지러움이 있으면 플래버에게 알리고 실내에서 회복, 운영이 어려우면 매니저 앱 상담 채널로</small></div></div>
     </article>
 
     <article class="page" data-name="응급 상황">
-      <span class="chip r">응급 상황</span>
       <h2>이럴 땐 바로<br>대응해 주세요</h2>
-      <div class="row"><div class="ic">🫨</div><div><b>심하게 떨거나 말이 어눌해요</b><small>실내나 바람 없는 곳으로 옮기고, 젖은 옷은 벗긴 뒤 담요·겉옷으로 감싸 주세요</small></div></div>
-      <div class="row red"><div class="ic">📞</div><div><b>의식이 흐리거나 반응이 없어요</b><small>처치보다 119 신고가 먼저예요. 떨림이 오히려 멈췄을 때도 바로 신고해 주세요</small></div></div>
-      <div class="row"><div class="ic">👥</div><div><b>역할을 나눠 주세요</b><small>한 명은 신고, 한 명은 처치, 나머지는 주변 정리와 구급차 안내를 맡아 주세요</small></div></div>
-      <div class="row"><div class="ic">🧣</div><div><b>심한 저체온증이 의심되면</b><small>움직임을 최소화하고, 급하게 데우지 말고 더 식지 않게만 감싸 주세요</small></div></div>
-      <div class="row red"><div class="ic">🚱</div><div><b>의식이 없으면 음료 금지</b><small>의식이 없는 사람에게는 물이나 음료를 주지 마세요</small></div></div>
+      <div class="row"><div class="ic">🫨</div><div><b>심하게 떨거나 말이 어눌해요</b><small>실내로 옮기고, 젖은 옷은 벗긴 뒤 담요·겉옷으로 감싸기</small></div></div>
+      <div class="row red"><div class="ic">📞</div><div><b>의식이 흐리거나 반응이 없어요</b><small>처치보다 119 신고가 먼저, 떨림이 멈춰도 바로 신고</small></div></div>
+      <div class="row"><div class="ic">👥</div><div><b>역할 나누기</b><small>신고 1명, 처치 1명, 나머지는 주변 정리와 구급차 안내</small></div></div>
+      <div class="row"><div class="ic">🧣</div><div><b>심한 저체온증이 의심되면</b><small>움직임 최소화, 급하게 데우지 말고 더 식지 않게만 감싸기</small></div></div>
+      <div class="row red"><div class="ic">🚱</div><div><b>의식이 없으면 음료 금지</b><small>물이나 음료를 주지 마세요</small></div></div>
     </article>
 
     <article class="page" data-name="상황이 끝나면">
-      <span class="chip">상황이 끝나면</span>
       <h2>꼭 공유해 주세요</h2>
       <dl>
         <div class="kv"><dt>119 이송</dt><dd>즉시 매니저 앱 상담 채널로 보고</dd></div>
         <div class="kv"><dt>현장에서 회복</dt><dd>매치 종료 후 당일 상담 채널 + 매치 리포트 메모</dd></div>
         <div class="kv"><dt>함께 남길 내용</dt><dd>매치, 발생 시각, 증상, 실시한 조치, 매치 중단 여부</dd></div>
       </dl>
-      <a class="guide" href="https://plab-emergency-guide.vercel.app/" target="_blank" rel="noopener">
-        <div class="ic">🚑</div>
-        <div><b>긴급 상황 가이드</b><span>급할 땐 여기서 바로 확인해 주세요</span></div>
-        <span class="arr">›</span>
-      </a>
-      <p class="end">추운 날일수록 작은 신호를 먼저 알아채는 게 가장 큰 안전이에요. 경보가 있는 매치에서는 라커룸 배너의 1분 브리핑을, 급할 땐 라커룸 아래 긴급 상황 가이드를 확인해 주세요. <b>오늘도 플래버와 매니저 모두 안전한 겨울 매치를 만들어 주세요!</b></p>
+      <a class="guide" href="https://plab-emergency-guide.vercel.app/" target="_blank" rel="noopener">🚑 긴급 상황 가이드<span>›</span></a>
+      <p class="end">오늘도 플래버와 매니저 모두 안전한 겨울 매치를 만들어 주세요!</p>
     </article>
   </div>
 
@@ -142,7 +98,6 @@ button:focus-visible,.guide:focus-visible{outline:2px solid var(--ink);outline-o
     <button id="back" type="button">이전</button>
     <button id="next" type="button">다음</button>
   </div>
-  <p class="hint" id="hint">화면을 터치하면 다음으로 넘어가요</p>
 </div>
 
 <script>
@@ -151,7 +106,6 @@ button:focus-visible,.guide:focus-visible{outline:2px solid var(--ink);outline-o
   const bars = document.getElementById('bars');
   const back = document.getElementById('back');
   const next = document.getElementById('next');
-  const hint = document.getElementById('hint');
   const meta = document.getElementById('meta');
   const last = pages.length - 1;
   let cur = -1;
@@ -169,14 +123,12 @@ button:focus-visible,.guide:focus-visible{outline:2px solid var(--ink);outline-o
     if (n === cur) return;
     pages.forEach((p, i) => {
       p.classList.toggle('on', i === n);
-      p.classList.toggle('prev', i < n);
     });
-    pages[n].scrollTop = 0;
+    scrollTo(0, 0);
     barEls.forEach((b, i) => { b.classList.toggle('on', i <= n); b.classList.toggle('cur', i === n); });
     meta.textContent = (n + 1) + ' / ' + pages.length + ' · ' + pages[n].dataset.name;
     back.hidden = n === 0;
     next.textContent = n === last ? '처음으로' : '다음';
-    hint.style.visibility = n === last ? 'hidden' : 'visible';
     cur = n;
   }
 
