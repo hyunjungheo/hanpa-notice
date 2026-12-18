@@ -46,7 +46,9 @@ h2{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.03em;margin-b
 .kv dt{font-weight:700}.kv dd{color:var(--body)}
 .guide{display:flex;align-items:center;gap:8px;margin-top:18px;padding:0 16px;height:52px;border-radius:var(--r);background:var(--redBg);color:var(--red);text-decoration:none;font-size:15px;font-weight:700}
 .guide::after{content:"›";margin-left:auto;font-size:22px;font-weight:400}
-.end{margin-top:auto;padding-top:28px;font-size:17px;font-weight:600;line-height:1.45;letter-spacing:-.03em;color:var(--ink)}
+.thanks{display:none;margin:0 20px;padding-top:14px;border-top:1px solid var(--gray);text-align:center;font-size:12px;line-height:1.6;color:var(--muted)}
+.thanks.on{display:block}
+.thanks.on+.bottom{padding-top:12px}
 .bottom{display:flex;gap:8px;padding:18px 20px calc(16px + env(safe-area-inset-bottom))}
 .bottom button{font:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;border:0;border-radius:var(--r);height:52px;cursor:pointer}
 #back{flex:0 0 30%;background:var(--gray);color:var(--body)}
@@ -106,10 +108,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
         <div class="kv"><dt>함께 남길 내용</dt><dd>발생 시각, 증상, 진행 조치, 매치 중단 여부</dd></div>
       </dl>
       <a class="guide" href="https://plab-emergency-guide.vercel.app/" target="_blank" rel="noopener">🚑 긴급 상황 가이드</a>
-      <p class="end">매니저님 덕분에<br>오늘도 안전한 겨울 매치를 진행할 수 있어요.<br>감사합니다 😊</p>
     </section>
   </main>
 
+  <p class="thanks" id="thanks">매니저님 덕분에 오늘도 안전한 겨울 매치를 진행할 수 있어요.<br>감사합니다 😊</p>
   <nav class="bottom">
     <button id="back" type="button">이전</button>
     <button id="next" type="button">다음</button>
@@ -143,6 +145,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     meta.innerHTML = '<b>' + (n + 1) + '</b> / ' + pages.length + ' · ' + pages[n].dataset.name;
     back.hidden = n === 0;
     next.textContent = n === last ? '처음으로' : '다음';
+    document.getElementById('thanks').classList.toggle('on', n === last);
     scrollTo(0, 0);
     cur = n;
   }
